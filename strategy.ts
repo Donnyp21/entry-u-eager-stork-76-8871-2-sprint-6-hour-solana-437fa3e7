@@ -222,7 +222,7 @@ export function createStrategy(p: Params = DEFAULT_PARAMS) {
     return false;
   }
 
-  return function onBatch(state: BotState, batch: Batch): OrderInput[] {
+  return { onBatch(state: BotState, batch: Batch): OrderInput[] {
     const slot = batch.slot;
     const touched: Pubkey[] = [];
     for (const e of batch.events) {
@@ -401,5 +401,5 @@ export function createStrategy(p: Params = DEFAULT_PARAMS) {
       open++;
     }
     return orders;
-  };
+  } };
 }

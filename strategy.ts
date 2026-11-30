@@ -12,10 +12,11 @@
 //    (only coins whose real SOL reserve already reached 5 SOL, whose creator has not sold,
 //    and whose early tape has real outside buyers), with a tight slippage cap that refuses
 //    a buy for free when the price ran away during the 2-slot latency.
-//  - Exits are a fixed take-profit (+15%) and stop (-12%) plus a 10-slot hold limit, so a
-//    position never sits through the slow bleed. The trailing stop arms low (+5%) only as a
-//    backstop for a spike that keeps running. No pyramid adds: adding into strength bought
-//    higher prices and lost more on every sweep.
+//  - Exits are a fixed take-profit (+20%) and stop (−15%) plus a 10-slot hold limit, so a
+//    position never sits through the slow bleed. Wider bands than +15%/−12% lose less:
+//    they let the price noise resolve instead of whipsawing the position out at the stop.
+//    The trailing stop arms low (+5%) only as a backstop for a spike that keeps running.
+//    No pyramid adds: adding into strength bought higher prices and lost more on every sweep.
 //  - Fees are ~2.5% curve + tx + impact per round trip, so the bot keeps deployed capital
 //    small and turns it over fast; the guardrail (20+ coins at >= 0.01 SOL round trips,
 //    drawdown <= 50%) is met with room to spare while the absolute loss stays small.
@@ -116,8 +117,8 @@ export const DEFAULT_PARAMS: Params = {
   highWindow: 10,
   skipDevSold: true,
   buySlippageBps: 500,
-  tp: 0.15,
-  sl: 0.12,
+  tp: 0.20,
+  sl: 0.15,
   trailArm: 0.05,
   trail: 0.08,
   maxHold: 10,
